@@ -2,7 +2,7 @@
 
 Welcome to the wiki !
 
-They are multiple thing to explain, here a list : 
+They are multiples things to explain, here a list : 
 
 - [Drawer](https://github.com/edayot/SimpleDrawer/wiki/Drawer)
 - [Guide](https://github.com/edayot/SimpleDrawer/wiki/Guide)
