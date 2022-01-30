@@ -4,8 +4,8 @@ Welcome to the wiki !
 
 They are multiple thing to explain, here a list : 
 
-- [Drawer](Drawer.md)
-- [Guide](Guide.md)
-- [Capacity Upgrades](Upgrades.md)
-- [Hopper Upgrade](Hopper_upgrade.md)
-- [Downgrade Wrench](Downgrade_Wrench.md)
+- [Drawer](https://github.com/edayot/SimpleDrawer/wiki/Drawer)
+- [Guide](https://github.com/edayot/SimpleDrawer/wiki/Guide)
+- [Capacity Upgrades](https://github.com/edayot/SimpleDrawer/wiki/Upgrades)
+- [Hopper Upgrade](https://github.com/edayot/SimpleDrawer/wiki/Hopper_upgrade)
+- [Downgrade Wrench](https://github.com/edayot/SimpleDrawer/wiki/Downgrade_wrench)
