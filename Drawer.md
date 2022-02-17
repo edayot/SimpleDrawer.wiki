@@ -17,3 +17,9 @@ To unfill items just right click on the item to unfill a stack. To unfill more i
 
 ### Destroy :
 You can destroy the drawer, and it will drop like a shulker box, you can replace it and all your items will be here. On the item's Lore your are going to see information about items in the drawer.
+
+### Redstone compatibility :
+
+With a comparator, the drawers emit a signal from 0 to 4 proportional to the number of items
+
+![Animation](images/drawers_with_redstone.gif)
