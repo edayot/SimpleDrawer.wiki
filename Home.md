@@ -4,7 +4,7 @@ Welcome to the wiki !
 
 They are multiples things to explain, here a list : 
 
-- [Smithed Crafting Table](https://github.com/edayot/SimpleDrawer/wiki/Smithed)
+- [Heavy Workbench](https://github.com/edayot/SimpleDrawer/wiki/Heavy_Workbench)
 
 - [Drawer](https://github.com/edayot/SimpleDrawer/wiki/Drawer)
 - [Guide](https://github.com/edayot/SimpleDrawer/wiki/Guide)
