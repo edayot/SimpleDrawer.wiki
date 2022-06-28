@@ -1,4 +1,4 @@
-![Banner](https://github.com/edayot/SimpleDrawer/blob/master/images/banner.png?raw=true)
+![Simple Drawer](images/simple_drawer.png)
 
 Welcome to the wiki !
 

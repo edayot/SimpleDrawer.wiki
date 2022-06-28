@@ -1,4 +1,4 @@
-# Upgrades
+![Upgrades](images/upgrades.png)
 
 Upgrades allow player to expand the drawer capacity by a certain amount. Just shift click on a drawer to upgrade.
 
