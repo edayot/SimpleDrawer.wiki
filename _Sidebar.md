@@ -7,3 +7,7 @@
 ### - [Hopper upgrade](https://github.com/edayot/SimpleDrawer/wiki/Hopper-upgrade)
 ### - [Downgrade wrench](https://github.com/edayot/SimpleDrawer/wiki/Downgrade-wrench)
 ### - [Guide](https://github.com/edayot/SimpleDrawer/wiki/Guide)
+
+## Developer guide
+### - [Developer guide](https://github.com/edayot/SimpleDrawer/wiki/Developer-guide)
+### - [Developer guide (fr)](https://github.com/edayot/SimpleDrawer/wiki/Developer-guide.fr)
