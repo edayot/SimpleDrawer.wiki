@@ -1,7 +1,7 @@
 # Simpledrawer IO calls
 
-You are a datapacker and want to interact with drawers ? this guide is made for you.
-Be sure to use it even if you a advanced datapacker because the IO functionality will not change in the future, only how it work internally.
+You are a datapacker and want to interact with drawers? This guide is made for you.
+Be sure to use it even if you an advanced datapacker because the IO functionality will not change in the future, only how it work internally.
 
 
 ## Insert items into a drawer
@@ -16,7 +16,7 @@ execute as @e[type=minecraft:glow_item_frame,tag=simpledrawer.drawer.item,distan
 tag @e[tag=namespace.example] remove namespace.example
 ```
 
-Then the drawer item try to input the item
+Then the drawer item tries to input the item
 ```mcfunction
 #function namespace:found
 data modify storage simpledrawer:io input set from <a Item NBT>
@@ -42,7 +42,7 @@ execute as @e[type=minecraft:glow_item_frame,tag=simpledrawer.drawer.item,distan
 tag @e[tag=namespace.example] remove namespace.example
 ```
 
-Then the drawer item try to output the number of item.
+Then the drawer item tries to output the number of item.
 ```mcfunction
 #function namespace:found2
 
@@ -52,8 +52,8 @@ execute if score #success simpledrawer.io matches 1 run function namespace:unfil
 execute if score #success simpledrawer.io matches 0 run function namespace:not_unfill
 ```
 How to use after :
-- This method will extract the number of item, if it can't then you get the max that the drawer have.
-- If you want to test the NBT before extracting, you can by copy `èntity @s Item.tag.simpledrawer.Item`
+- This method will extract the number of items, if it can't then you get the max that the drawer has.
+- If you want to test the NBT before extracting, you can copy `èntity @s Item.tag.simpledrawer.Item`
 
 The output item will be in `storage simpledrawer:io output`
 
