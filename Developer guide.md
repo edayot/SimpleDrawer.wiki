@@ -28,7 +28,7 @@ execute if score #success simpledrawer.io matches 0 run function namespace:not_f
 Ensure to modify the item where `storage simpledrawer:io input` come from, you can :
 - Take the Item NBT `storage simpledrawer:io output` that what remains after the fill
 - Use the item modifier `simpledrawer:set_count_output`
-- Take the score `#count_output simpledrawer.io` is set to the new count of the item
+- Take the score `#count_output simpledrawer.io` that what remains in term of count after the fill
 
 
 ## Extract items from the drawer
@@ -42,6 +42,7 @@ execute as @e[type=minecraft:glow_item_frame,tag=simpledrawer.drawer.item,distan
 tag @e[tag=namespace.example] remove namespace.example
 ```
 
+Then the drawer item try to output the number of item.
 ```mcfunction
 #function namespace:found2
 
@@ -50,11 +51,11 @@ function simpledrawer:drawer/working/output
 execute if score #success simpledrawer.io matches 1 run function namespace:unfill
 execute if score #success simpledrawer.io matches 0 run function namespace:not_unfill
 ```
-Note :
-- This method will extract the number of item, if it can't then you get the max that you can
+How to use after :
+- This method will extract the number of item, if it can't then you get the max that the drawer have.
 - If you want to test the NBT before extracting, you can by copy `èntity @s Item.tag.simpledrawer.Item`
 
-The item nbt in `storage simpledrawer:io output`
+The output item will be in : `storage simpledrawer:io output`
 
 
 
