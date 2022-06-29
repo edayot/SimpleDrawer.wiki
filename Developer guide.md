@@ -55,7 +55,7 @@ How to use after :
 - This method will extract the number of item, if it can't then you get the max that the drawer have.
 - If you want to test the NBT before extracting, you can by copy `èntity @s Item.tag.simpledrawer.Item`
 
-The output item will be in : `storage simpledrawer:io output`
+The output item will be in `storage simpledrawer:io output`
 
 
 

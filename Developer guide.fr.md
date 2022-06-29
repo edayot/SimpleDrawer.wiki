@@ -1,7 +1,7 @@
 # Interface IO de Simpledrawer 
 
-Tu est un datapacker et tu veux interagir avec les drawer ? Ce guide est fait pour toi.
-Assure toi de l'utiliser, même si tu est un datapacker avancé car les fonctionnalités de l'interface IO ne vont pas changer dans le future, seulement comment cela marche à l'intérieur.
+Tu es un datapacker et tu veux interagir avec les drawer ? Ce guide est fait pour toi.
+Assure toi de l'utiliser, même si tu es un datapacker avancé car les fonctionnalités de l'interface IO ne vont pas changer dans le future$, seulement comment cela marche à l'intérieur.
 
 
 ## Insérer des items dans un drawer
@@ -25,7 +25,7 @@ execute if score #success simpledrawer.io matches 1 run function namespace:fill
 execute if score #success simpledrawer.io matches 0 run function namespace:not_fill
 ```
 
-Assure toi que l'item `storage simpledrawer:io input` viens soit modifié, tu peux :
+Assures-toi que l'item `storage simpledrawer:io input` vient soit modifié, tu peux :
 - Prendre l'item `storage simpledrawer:io output`, c'est ce qu'il reste après le remplissage
 - Utiliser l'item modifier `simpledrawer:set_count_output`
 - Prendre le score `#count_output simpledrawer.io` c'est le reste en quantité après le remplissage
@@ -51,9 +51,9 @@ function simpledrawer:drawer/working/output
 execute if score #success simpledrawer.io matches 1 run function namespace:unfill
 execute if score #success simpledrawer.io matches 0 run function namespace:not_unfill
 ```
-Comment utiliser la fontion:
-- Cette méthode va essayer de prendre le nombre d'item, si cela ne peut pas cela prendra le maximum que le drawer a.
-- Si tu veux tester l'item avant de le prendre, tu peut copier `èntity @s Item.tag.simpledrawer.Item`
+Comment utiliser la fonction:
+- cette méthode va essayer de prendre le nombre d'items, si cela ne peut pas cela prendra le maximum que le drawer a.
+- Si tu veux tester l'item avant de le prendre, tu peux copier `èntity @s Item.tag.simpledrawer. Item`
 
 L'item pris sera dans : `storage simpledrawer:io output`
 
@@ -61,10 +61,11 @@ L'item pris sera dans : `storage simpledrawer:io output`
 
 ## Je fais un item qui stocke des items, et je ne veux pas qu'il aille dans le drawer car cela fait des NBT trop long
 
-Dans le function tag #simpledrawer:disabled_input tu ajoute :
+Dans le function tag #simpledrawer:disabled_input tu ajoutes :
 
 ```mcfunction
 execute if score #good_item simpledrawer.math matches 1 if data storage simpledrawer:io input{<a simple nbt check>} run scoreboard players set #good_item simpledrawer.math 0
 ```
+
 
 
