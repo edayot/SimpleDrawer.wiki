@@ -1,5 +1,4 @@
-# Downgrade Wrench
-<img src="images/downgrade_wrench.png" width="200">
+![Downgrade wrench](images/index/downgrade_wrench.png)
 
 Work like upgrade but downgrade the drawer. Shift click to downgrade the drawer.
 
