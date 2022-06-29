@@ -1,4 +1,4 @@
-![Simple Drawer](images/simple_drawer.png)
+### ![Simple Drawer](images/simple_drawer.png)
 
 Welcome to the wiki !
 
