@@ -1,4 +1,10 @@
-# Insert items into a drawer
+# Simpledrawer IO calls
+
+You are a datapacker and want to interact with drawers ? this guide is made for you.
+Be sure to use it even if you a advanced datapacker because the IO functionality will not change in the future, only how it work internally.
+
+
+## Insert items into a drawer
 
  
 First search the drawer item using the drawer block (ensure to find the good drawer item because there is maybe multiple drawer item in one block and only one drawer block per block)
@@ -25,7 +31,7 @@ Ensure to modify the item where `storage simpledrawer:io input` come from, you c
 - Take the score `#count_output simpledrawer.io` is set to the new count of the item
 
 
-# Extract items from the drawer
+## Extract items from the drawer
 
 Same thing as input : 
 ```mcfunction
@@ -52,11 +58,12 @@ The item nbt in `storage simpledrawer:io output`
 
 
 
-# I make a item that store Items and don't want them in a drawer because there is a too long nbt
+## I make a item that store Items and don't want them in a drawer because there is a too long nbt
 
 In the function tag #simpledrawer:disabled_input you can add :
 
 ```mcfunction
 execute if score #good_item simpledrawer.math matches 1 if data storage simpledrawer:io input{<a simple nbt check>} run scoreboard players set #good_item simpledrawer.math 0
 ```
+
 
