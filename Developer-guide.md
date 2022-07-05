@@ -19,6 +19,7 @@ tag @e[tag=namespace.example] remove namespace.example
 Then the drawer item tries to input the item
 ```mcfunction
 #function namespace:found
+data remove storage simpledrawer:io input
 data modify storage simpledrawer:io input set from <a Item NBT>
 function simpledrawer:drawer/working/input
 execute if score #success simpledrawer.io matches 1 run function namespace:fill
@@ -45,7 +46,7 @@ tag @e[tag=namespace.example] remove namespace.example
 Then the drawer item tries to output the number of item.
 ```mcfunction
 #function namespace:found2
-
+scoreboard players set #count simpledrawer.io 0
 scoreboard players set #count simpledrawer.io <The number that you want to output>
 function simpledrawer:drawer/working/output
 execute if score #success simpledrawer.io matches 1 run function namespace:unfill
