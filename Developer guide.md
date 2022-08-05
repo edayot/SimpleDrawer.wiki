@@ -8,28 +8,28 @@ Be sure to use it even if you an advanced datapacker because the IO functionalit
 
  
 First search the drawer item using the drawer block (ensure to find the good drawer item because there is maybe multiple drawer item in one block and only one drawer block per block)
+
+
 ```mcfunction
 #function namespace:search
+data remove storage simpledrawer:io input
+data modify storage simpledrawer:io input set from <a Item NBT>
 tag @e[type=glow_item_frame,tag=simpledrawer.drawer.block,distance=..1,limit=1] add namespace.example
-scoreboard players operation #test_id simpledrawer.math = @e[tag=namespace.example] simpledrawer.id
-execute as @e[type=minecraft:glow_item_frame,tag=simpledrawer.drawer.item,distance=..1] if score @s simpledrawer.id = #test_id simpledrawer.math run function namespace:found
+execute as @e[tag=namespace.example] run function simpledrawer:drawer/working/input_block
 tag @e[tag=namespace.example] remove namespace.example
 ```
 
-Then the drawer item tries to input the item
-```mcfunction
-#function namespace:found
-data remove storage simpledrawer:io input
-data modify storage simpledrawer:io input set from <a Item NBT>
-function simpledrawer:drawer/working/input
-execute if score #success simpledrawer.io matches 1 run function namespace:fill
-execute if score #success simpledrawer.io matches 0 run function namespace:not_fill
-```
+Ensure to modify the item where ``storage simpledrawer:io input`` come from, you can :
+- Take the Item NBT ``storage simpledrawer:io output`` that what remains after the fill
+- Use the item modifier ``simpledrawer:set_count_output``
+- Take the score ``#count_output simpledrawer.io`` that what remains in term of count after the fill
 
-Ensure to modify the item where `storage simpledrawer:io input` come from, you can :
-- Take the Item NBT `storage simpledrawer:io output` that what remains after the fill
-- Use the item modifier `simpledrawer:set_count_output`
-- Take the score `#count_output simpledrawer.io` that what remains in term of count after the fill
+Note : 
+- The score ``#nothing_changed simpledrawer.io`` indicate that there is a success item match but nothing changed (can be use with a Count:0 input to test if it's the good item in the drawer) 
+- If the item does seems to enter in the drawer check the function tag : ``#simpledrawer:disabled_input``
+
+
+
 
 
 ## Extract items from the drawer
@@ -38,25 +38,21 @@ Same thing as input :
 ```mcfunction
 #function namespace:search2
 tag @e[type=glow_item_frame,tag=simpledrawer.drawer.block,distance=..1,limit=1] add namespace.example
-scoreboard players operation #test_id simpledrawer.math = @e[tag=namespace.example] simpledrawer.id
-execute as @e[type=minecraft:glow_item_frame,tag=simpledrawer.drawer.item,distance=..1] if score @s simpledrawer.id = #test_id simpledrawer.math run function namespace:found2
+scoreboard players set #count simpledrawer.io 0
+scoreboard players set #count simpledrawer.io <The number that you want to output>
+function simpledrawer:drawer/working/output_block
+execute if score #success simpledrawer.io matches 1 run function namespace:unfill
+execute if score #success simpledrawer.io matches 0 run function namespace:not_unfill
 tag @e[tag=namespace.example] remove namespace.example
 ```
 
 Then the drawer item tries to output the number of item.
-```mcfunction
-#function namespace:found2
-scoreboard players set #count simpledrawer.io 0
-scoreboard players set #count simpledrawer.io <The number that you want to output>
-function simpledrawer:drawer/working/output
-execute if score #success simpledrawer.io matches 1 run function namespace:unfill
-execute if score #success simpledrawer.io matches 0 run function namespace:not_unfill
-```
+
 How to use after :
 - This method will extract the number of items, if it can't then you get the max that the drawer has.
-- If you want to test the NBT before extracting, you can copy `èntity @s Item.tag.simpledrawer.Item`
+- If you want to test the NBT before extracting, you can try input a item with a 0 Count
 
-The output item will be in `storage simpledrawer:io output`
+The output item will be in ``storage simpledrawer:io output``, i you only need the count it's in ``#count_output simpledrawer.io``
 
 
 

@@ -1,71 +1,59 @@
-# Interface IO de Simpledrawer 
+# Appels d'entrées-sorties pour SimpleDrawer
 
-Tu es un datapacker et tu veux interagir avec les drawer ? Ce guide est fait pour toi.
-Assure toi de l'utiliser, même si tu es un datapacker avancé car les fonctionnalités de l'interface IO ne vont pas changer dans le future$, seulement comment cela marche à l'intérieur.
+Vous êtes un datapacker et vous voulez interagir avec les drawers ? Ce guide est fait pour vous. Soyez sûr de l'utiliser même si vous êtes un datapacker avancé car la fonctionnalité IO ne changera pas dans le futur, seulement la façon dont elle fonctionne en interne.
 
+## Insérer des éléments dans un drawer
 
-## Insérer des items dans un drawer
+Recherchez d'abord l'élément du drawer en utilisant le bloc drawer (assurez-vous de trouver le bon élément de drawer car il peut y avoir plusieurs éléments de drawer dans un bloc et seulement un bloc drawer par bloc).
 
- 
-D'abord recherche le drawer item en utilisant le drawer block (cela assure de chercher le bon, en effet sur un même bloc il peut y avoir plusieurs drawer item, mais il n'y a qu'un seul drawer block par bloc)
 ```mcfunction
 #function namespace:search
+data remove storage simpledrawer:io input
+data modify storage simpledrawer:io input set from <a Item NBT>
 tag @e[type=glow_item_frame,tag=simpledrawer.drawer.block,distance=..1,limit=1] add namespace.example
-scoreboard players operation #test_id simpledrawer.math = @e[tag=namespace.example] simpledrawer.id
-execute as @e[type=minecraft:glow_item_frame,tag=simpledrawer.drawer.item,distance=..1] if score @s simpledrawer.id = #test_id simpledrawer.math run function namespace:found
+execute as @e[tag=namespace.example] run function simpledrawer:drawer/working/input_block
 tag @e[tag=namespace.example] remove namespace.example
 ```
 
-Ensuite le drawer essaye de mettre l'item
-```mcfunction
-#function namespace:found
-data modify storage simpledrawer:io input set from <a Item NBT>
-function simpledrawer:drawer/working/input
-execute if score #success simpledrawer.io matches 1 run function namespace:fill
-execute if score #success simpledrawer.io matches 0 run function namespace:not_fill
-```
+Assurez-vous de modifier l'élément d'où provient `storage simpledrawer:io input`, vous pouvez :
 
-Assures-toi que l'item `storage simpledrawer:io input` vient soit modifié, tu peux :
-- Prendre l'item `storage simpledrawer:io output`, c'est ce qu'il reste après le remplissage
-- Utiliser l'item modifier `simpledrawer:set_count_output`
-- Prendre le score `#count_output simpledrawer.io` c'est le reste en quantité après le remplissage
+- Prendre l'item NBT `storage simpledrawer:io output` que ce qui reste après le remplissage.
+- Utiliser le modificateur d'item `simpledrawer:set_count_output`
+- Prendre le score `#count_output simpledrawer:io` que ce qui reste en terme de nombre après le remplissage.
 
+Note :
 
-## Prendre les items du drawer
+- Le score `#nothing_changed simpledrawer.io` indique qu'il y a une correspondance d'item réussie mais que rien n'a changé (peut être utilisé avec une entrée Count:0 pour tester si c'est le bon item dans le drawer).
+- Si l'objet ne semble pas entrer dans le drawer, vérifiez la fonction tag : `#simpledrawer:disabled_input`
 
-La même chose que pour insérer : 
+## Extraire les objets du drawer
+
+Même chose que pour l'entrée :
+
 ```mcfunction
 #function namespace:search2
 tag @e[type=glow_item_frame,tag=simpledrawer.drawer.block,distance=..1,limit=1] add namespace.example
-scoreboard players operation #test_id simpledrawer.math = @e[tag=namespace.example] simpledrawer.id
-execute as @e[type=minecraft:glow_item_frame,tag=simpledrawer.drawer.item,distance=..1] if score @s simpledrawer.id = #test_id simpledrawer.math run function namespace:found2
+scoreboard players set #count simpledrawer.io 0
+scoreboard players set #count simpledrawer.io <The number that you want to output>
+function simpledrawer:drawer/working/output_block
+execute if score #success simpledrawer.io matches 1 run function namespace:unfill
+execute if score #success simpledrawer.io matches 0 run function namespace:not_unfill
 tag @e[tag=namespace.example] remove namespace.example
 ```
 
-Ensuite le drawer item essaye de prendre le nombre d'item.
-```mcfunction
-#function namespace:found2
+Ensuite, l'élément du drawer essaie de sortir le nombre d'éléments.
 
-scoreboard players set #count simpledrawer.io <Le nombre que tu veux enlever>
-function simpledrawer:drawer/working/output
-execute if score #success simpledrawer.io matches 1 run function namespace:unfill
-execute if score #success simpledrawer.io matches 0 run function namespace:not_unfill
-```
-Comment utiliser la fonction:
-- cette méthode va essayer de prendre le nombre d'items, si cela ne peut pas cela prendra le maximum que le drawer a.
-- Si tu veux tester l'item avant de le prendre, tu peux copier `èntity @s Item.tag.simpledrawer. Item`
+Comment utiliser après :
 
-L'item pris sera dans : `storage simpledrawer:io output`
+- Cette méthode va extraire le nombre d'items, si elle ne peut pas le faire, vous obtenez le maximum que le drawer possède.
+- Si vous voulez tester le NBT avant d'extraire, vous pouvez essayer d'entrer un élément avec un compte de 0.
 
+L'élément en sortie sera dans le `stockage simpledrawer:io output`, si vous avez seulement besoin du compte, il est dans `#count_output simpledrawer.io`.
 
+## Je crée un item qui stocke des items et je ne veux pas qu'ils soient dans un drawer parce qu'il y a un trop long nbt.
 
-## Je fais un item qui stocke des items, et je ne veux pas qu'il aille dans le drawer car cela fait des NBT trop long
-
-Dans le function tag #simpledrawer:disabled_input tu ajoutes :
+Dans le fonction tag #simpledrawer:disabled_input vous pouvez ajouter :
 
 ```mcfunction
 execute if score #good_item simpledrawer.math matches 1 if data storage simpledrawer:io input{<a simple nbt check>} run scoreboard players set #good_item simpledrawer.math 0
 ```
-
-
-
