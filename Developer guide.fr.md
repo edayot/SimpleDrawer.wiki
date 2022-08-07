@@ -18,8 +18,10 @@ tag @e[tag=namespace.example] remove namespace.example
 Assurez-vous de modifier l'élément d'où provient `storage simpledrawer:io input`, vous pouvez :
 
 - Prendre l'item NBT `storage simpledrawer:io output` que ce qui reste après le remplissage.
-- Utiliser le modificateur d'item `simpledrawer:set_count_output`
-- Prendre le score `#count_output simpledrawer:io` que ce qui reste en terme de nombre après le remplissage.
+- Prendre le score `#count_output simpledrawer:io` dis combien d'items il reste par rapport à l'input
+- Utiliser le modificateur d'item `simpledrawer:set_count_output` change le Count à #count_output
+- Le score ``#count_insert simpledrawer.io`` dis combien d'items on été mis dans le drawer
+- Utiliser le modificateur d'item ``simpledrawer:remove_count_output`` pour enlever #count_insert d'items
 
 Note :
 

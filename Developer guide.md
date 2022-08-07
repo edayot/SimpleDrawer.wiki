@@ -21,8 +21,10 @@ tag @e[tag=namespace.example] remove namespace.example
 
 Ensure to modify the item where ``storage simpledrawer:io input`` come from, you can :
 - Take the Item NBT ``storage simpledrawer:io output`` that what remains after the fill
-- Use the item modifier ``simpledrawer:set_count_output``
 - Take the score ``#count_output simpledrawer.io`` that what remains in term of count after the fill
+- Use the item modifier ``simpledrawer:set_count_output`` to set to #count_output
+- The score ``#count_insert simpledrawer.io`` to know how many items as been insert in the drawer
+- Use the item modifier ``simpledrawer:remove_count_output`` to remove #count_insert
 
 Note : 
 - The score ``#nothing_changed simpledrawer.io`` indicate that there is a success item match but nothing changed (can be use with a Count:0 input to test if it's the good item in the drawer) 
